@@ -1,6 +1,6 @@
 function showExportDialog(exportKind){
   exportKind = exportKind || 'submission';
-  if (exportKind === 'gift'){ showModal('🎁 الإهداء', 'الإهداء يصدره المعلم بعد مراجعة التسجيلات والتحقق من إذن ولي الأمر بالمشاركة. أرسل تسجيلاتك للمعلم.', [{label: 'حسنًا', class: 'primary', action: closeModal}]); return; } // 9.39.12 (O3)
+  if (exportKind === 'gift'){ showModal('🎁 الإهداء', 'الإهداء يصدره المعلم من التسجيلات التي اعتمدها، وبإذن ولي الأمر بالمشاركة. أرسل تسجيلاتك للمعلم، فإذا اعتمدها أرسل لك ملف الإهداء، فتفتحه وتضغط «🎁 أهدِ لصديق».', [{label: 'حسنًا', class: 'primary', action: closeModal}]); return; } // 9.39.12 (O3)
   if (!STATE.student.name){ alert('أكمل بياناتك أولاً.'); return; }
   var recCount = Object.keys(STATE.studentAudios).length;
   if (recCount === 0){
@@ -14,6 +14,7 @@ function showExportDialog(exportKind){
 }
 /* 9.39: عنوان مقروء للعنصر في صفحة المعلم بدل المعرّف الخام */
 function itemLabelById(id){
+  if (id === GIFT_MSG_ID) return '💌 رسالتي الصوتية لأصدقائي'; // 9.43
   for (var i = 0; i < CURRICULUM.length; i++){
     var sec = CURRICULUM[i];
     var its = (sec.items || []).concat(sec.questions || []);

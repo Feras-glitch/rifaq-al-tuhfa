@@ -44,6 +44,13 @@ function renderHomeExtras(){
     }
   } catch(e){}
   var isGift = PACK_DATA.packageType === 'approved_gift' && !STATE.recipientOnboarded;
+  /* 9.43: من فتح ملف إهداء يستطيع أن يهديه لصديق، ويسمع رسالة صاحب الإهداء */
+  if (PACK_DATA.packageType === 'approved_gift' || PACK_DATA.approved === true){
+    var gm = giftMessageAudio();
+    if (gm){ var gw = document.createElement('div'); gw.id = 'home-gift-msg'; gw.innerHTML = audioPersonBlock(gm.photo, gm.gender, gm.name, '💌 رسالة من صاحب الإهداء', gm.audio, 'giver-person-audio'); box.appendChild(gw); }
+    var gb = document.createElement('button'); gb.type = 'button'; gb.id = 'home-gift-share'; gb.className = 'btn gold block';
+    gb.textContent = '🎁 ' + (STATE.student && STATE.student.gender === 'girl' ? 'أهدي' : 'أهدِ') + ' هذا الإهداء لصديق'; gb.setAttribute('data-call', '["shareGiftFile"]'); box.appendChild(gb);
+  }
   var u = unsentRecordingsCount();
   if (u > 0 && STATE.role !== 'teacher' && !isGift){
     var s = document.createElement('button'); s.type = 'button'; s.id = 'home-send-btn'; s.className = 'btn primary block';

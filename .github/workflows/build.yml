@@ -89,6 +89,8 @@ jobs:
         run: python3 -I tests/test_data_safety.py
       - name: واجهة الأسرة والمعلم والتخزين المسبق (الموافقة، الرمز، الخريطة، القائمة المطوية، العمل دون إنترنت)
         run: python3 -I tests/test_family_ux.py
+      - name: سلسلة الإهداء (رسالة صوتية، مراجعة، إصدار، «أهدِ لصديق»)
+        run: python3 -I tests/test_gift_chain.py
       - name: مسارات التطبيق الكاملة (الطالب، المعلم، الاستوديو، الإهداء)
         env:
           RIFAQ_SITE: ${{ github.workspace }}/_site

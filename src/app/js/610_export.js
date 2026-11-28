@@ -33,7 +33,7 @@ async function exportApprovedPack(){
     '\n\nهل تريد إصدار الإهداء بهذا المحتوى؟';
   /* 9.39.10: كان البيان (20 سطرًا وأكثر) في confirm المتصفح، فيُقطع في WebView أندرويد ولا يُقرأ */
   var go = await new Promise(function(res){
-    showModal('🎁 قبل إصدار الإهداء', msg, [
+    showModal('🎁 قبل إصدار الإهداء', msg + (approvedAudios.gift_msg ? '\n\n💌 تدخل الإهداء رسالة الطالب الصوتية لأصدقائه، فيسمعها الصديق في أول شاشة.' : ''), [
       {label: '🎁 إصدار الإهداء', class: 'primary', action: function(){ closeModal(); res(true); }},
       {label: 'إلغاء', class: 'ghost', action: function(){ closeModal(); res(false); }}
     ]);
@@ -45,8 +45,8 @@ async function exportApprovedPack(){
     approved: true,
     teacherFeedbacks: {},
     inheritedGroups: _inherited,
-    filename: 'إعداد_المشرف.html',
-    successMessage: 'تم إنشاء إعداد المشرف المعتمد. شاركه مع الطالب المستفيد.'
+    filename: 'إهداء_من_' + String(PACK_DATA.studentName || 'طالب').replace(/[\\/:*?"<>|\s]+/g, '_').slice(0, 40) + '.html', // 9.43
+    successMessage: '🎁 صدر الإهداء. أرسله لأسرة الطالب، فيهديه الطفل لأصدقائه من زر «🎁 أهدِ لصديق».'
   });
 }
 async function exportReturnedPack(){
@@ -163,7 +163,7 @@ async function buildAndDownload(opts){
   if (byteSize > MAX_HTML_WARN_BYTES && !confirm('حجم الملف الناتج ' + Math.round(byteSize/1048576) + ' ميغابايت، وقد يتعذر إرساله عبر تطبيقات المراسلة. هل تريد المتابعة؟')) return;
 
   var blob = new Blob([replaced], {type: 'text/html;charset=utf-8'});
-  var fname = (isGiftExport ? 'إعداد_المشرف.html' : opts.filename.replace(/[\\/:*?"<>|]/g, '_'));
+  var fname = (isGiftExport && !opts.filename ? 'إهداء.html' : opts.filename.replace(/[\\/:*?"<>|]/g, '_'));
   if (canShareFile()){ offerFile(blob, fname, '🎉 الملف جاهز', (opts.successMessage || 'حجم الملف: ' + Math.round(byteSize / 1024) + ' كيلوبايت.')); return; }
   downloadBlob(blob, fname);
 

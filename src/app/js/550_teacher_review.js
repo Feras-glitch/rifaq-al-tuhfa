@@ -84,6 +84,8 @@ function showTeacherReview(){
       if (PACK_DATA.studentAudios && PACK_DATA.studentAudios[q.id]) items.push({id: q.id, text: q.text, qpc: q.qpc, type: detectTextType(q)});
     });
   });
+  /* 9.43: رسالة الطالب الصوتية لأصدقائه تمر على المعلم قبل أن تدخل الإهداء */
+  if (PACK_DATA.studentAudios && PACK_DATA.studentAudios[GIFT_MSG_ID]) items.push({id: GIFT_MSG_ID, text: 'رسالة الطالب الصوتية لأصدقائه. يسمعها الصديق في أول شاشة من الإهداء. اعتمدها إن كانت لائقة.', type: 'text', giftMsg: true});
 
   var approved = 0;
   var h = '';
@@ -110,8 +112,8 @@ function showTeacherReview(){
     h += audioPersonBlock(PACK_DATA.studentPhoto, PACK_DATA.studentGender || 'boy', PACK_DATA.studentName || '', '🎙️ تسجيل الطالب / الطالبة', rec.audio, 'review-student-audio');
     if (PACK_DATA.studentAudios && PACK_DATA.studentAudios[it.id] && PACK_DATA.studentAudios[it.id].partial) h += '<div class="notice warn" data-style="font-size:.85rem">⚠️ هذا التسجيل ناقص: انقطع الميكروفون أو خرج الطفل من التطبيق أثناءه.</div>';
     if (PACK_DATA.teacherNotes && PACK_DATA.teacherNotes[it.id]) h += '<div class="teacher-comment"><b>📝 ملاحظتك المكتوبة:</b><div>' + escapeHTML(String(PACK_DATA.teacherNotes[it.id])) + '</div></div>';
-    h += ratingBlockHTML(it); // 9.39.15 (ق6)
-    h += '<select class="note-bank" data-change="applyNoteCode" data-change-arg="' + it.id + '" data-style="width:100%;padding:8px;border-radius:10px;border:1px solid #cfd8dc;margin-bottom:6px"><option value="">— اختر ملاحظة جاهزة —</option>' + NOTE_BANK.map(function(n){ return '<option value="' + n + '">' + n + '</option>'; }).join('') + '</select>';
+    if (!it.giftMsg) h += ratingBlockHTML(it); // 9.39.15 (ق6)
+    if (!it.giftMsg) h += '<select class="note-bank" data-change="applyNoteCode" data-change-arg="' + it.id + '" data-style="width:100%;padding:8px;border-radius:10px;border:1px solid #cfd8dc;margin-bottom:6px"><option value="">— اختر ملاحظة جاهزة —</option>' + NOTE_BANK.map(function(n){ return '<option value="' + n + '">' + n + '</option>'; }).join('') + '</select>';
     h += '<div class="review-actions">';
     h += '<button class="btn success" ' + ACT('setReview', it.id, 'approved') + ' type="button">✅ اعتماد</button>';
     h += '<button class="btn danger" ' + ACT('setReview', it.id, 'rejected') + ' type="button">❌ رفض</button>';
@@ -131,6 +133,7 @@ var REVIEW_COMPACT_MIN = 7, REVIEW_OPEN = null, REVIEW_FILTER = 'all', REVIEW_SC
 function reviewItemIds(){
   var ids = [];
   CURRICULUM.forEach(function(sec){ (sec.items || []).concat(sec.questions || []).forEach(function(x){ if (PACK_DATA.studentAudios && PACK_DATA.studentAudios[x.id]) ids.push(x.id); }); });
+  if (PACK_DATA.studentAudios && PACK_DATA.studentAudios[GIFT_MSG_ID]) ids.push(GIFT_MSG_ID);
   return ids;
 }
 function reviewOpen(id){ if (!PACK_DATA.studentAudios || !PACK_DATA.studentAudios[id]) return; REVIEW_OPEN = id; REVIEW_SCROLL_TO = id; showTeacherReview(); }

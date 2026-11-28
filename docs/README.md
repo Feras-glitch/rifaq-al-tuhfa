@@ -37,6 +37,6 @@
 | [ASSESSMENT.md](ASSESSMENT.md) | محرك التقييم والاختبار النهائي والمراجعة المتباعدة |
 | [FILE_FORMAT.md](FILE_FORMAT.md) | حقول ملفات الحزم |
 | [DECISIONS_STATUS.md](DECISIONS_STATUS.md)، `DECISION_00*.md` | القرارات وحالها |
-| [CHANGELOG_9.42.md](CHANGELOG_9.42.md)، [CHANGELOG_9.41.md](CHANGELOG_9.41.md)، [CHANGELOG_9.40.md](CHANGELOG_9.40.md)، [CHANGELOG_9.39.md](CHANGELOG_9.39.md)، [CHANGELOG.md](CHANGELOG.md) | سجل التغييرات، الأحدث أولًا |
+| [CHANGELOG_9.43.md](CHANGELOG_9.43.md) (9.43 و9.42)، [CHANGELOG_9.41.md](CHANGELOG_9.41.md)، [CHANGELOG_9.40.md](CHANGELOG_9.40.md)، [CHANGELOG_9.39.md](CHANGELOG_9.39.md)، [CHANGELOG.md](CHANGELOG.md) | سجل التغييرات، الأحدث أولًا |
 | `reviews/` | تقارير المراجعات، وتقارير مراجعة الشيخ بعد دمجها |
 | `archive/` | وثائق تاريخية حلّ غيرها محلها |

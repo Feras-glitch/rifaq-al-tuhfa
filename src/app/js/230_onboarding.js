@@ -24,6 +24,9 @@ function buildSetup(){
     renderGiftContentsBox(gcBox);
     $('gift-teacher-line').textContent = gt.teacher + (PACK_DATA.teacherName ? ' ' + PACK_DATA.teacherName : '');
     $('gift-source-action').textContent = gt.action;
+    var gmBox = document.getElementById('gift-msg-onboard'), gm = giftMessageAudio(); // 9.43: رسالة صاحب الإهداء
+    if (gm){ if (!gmBox){ gmBox = document.createElement('div'); gmBox.id = 'gift-msg-onboard'; gmBox.style.marginTop = '10px'; giftCard.appendChild(gmBox); } gmBox.innerHTML = audioPersonBlock(gm.photo, gm.gender, gm.name, '💌 رسالة لك', gm.audio, 'giver-person-audio'); }
+    else if (gmBox) gmBox.remove();
     var giverPhoto = PACK_DATA.sourceGiftStudentPhoto || null;
     var giverAvatar = $('gift-source-avatar');
     if (giverPhoto) giverAvatar.innerHTML = '<img data-media="' + mediaRef('img', giverPhoto) + '" alt="صورة صاحب الإهداء">';

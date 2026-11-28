@@ -224,7 +224,37 @@
   }
 
   /* ---------- العرض ---------- */
+  /* 9.43: ملف الإهداء يُهدى كما وصل (بتوقيع المعلم)، من زر في الشريط أو من زر «أهدِ لصديق» داخل التطبيق */
+  var currentGift = null;
+  function setGift(g) { currentGift = g; var b = $('gift-share-btn'); if (b) b.hidden = !g; }
+  function shareGift() {
+    if (!currentGift) return;
+    var name = String(currentGift.name || 'إهداء.html').replace(/[\\/:*?"<>|]/g, '_');
+    if (!/\.html?$/i.test(name)) name += '.html';
+    var blob = new Blob([currentGift.text], { type: 'text/html' });
+    if (IS_CAP) { nativeSave(blob, name).catch(function (e) { toast('تعذّرت المشاركة: ' + (e && e.message || e), 6000); }); return; }
+    var file = null;
+    try { file = new File([blob], name, { type: 'text/html' }); } catch (e) { file = null; }
+    var text = '🎁 إهداء من رفاق التحفة: افتح الملف في التطبيق أو من «فتح ملف وصلك» في الموقع، وتعلّم أحكام التجويد مع صاحب الإهداء.';
+    if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: 'إهداء من رفاق التحفة', text: text }).catch(function (e) { if (!/abort|cancel/i.test(String(e && (e.name || e.message)))) download(); });
+      return;
+    }
+    download();
+    function download() {
+      var u = URL.createObjectURL(blob), a = document.createElement('a'); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+      toast('✅ نُزّل ملف الإهداء. أرسله لصديقك بواتساب أو البريد.', 6000);
+    }
+  }
+  window.addEventListener('message', function (e) {
+    var w = null; try { w = frame.contentWindow; } catch (x) { w = null; }
+    if (!w || e.source !== w || !e.data || e.data.type !== 'rifaq-share-gift') return;
+    if (currentGift) shareGift(); else toast('افتح ملف الإهداء نفسه لتهديه.', 5000);
+  });
+
   function showPanel() {
+    setGift(null);
     frame.hidden = true; loading.hidden = true; panel.hidden = false;
     setTitle('');
     renderRecent();
@@ -272,6 +302,7 @@
     try { pack = extractPack(text); } catch (e) { showError(e.message); return Promise.resolve(); }
     loading.hidden = false; panel.hidden = true;
     var lab = packLabel(pack);
+    setGift(pack.packageType === 'approved_gift' || pack.approved === true ? { name: name, text: text } : null);
     return saveRecent(name, pack).catch(function () { /* الحفظ اختياري */ })
       .then(function () { return buildHtml(pack); })
       .then(function (html) { showHtml(html, lab.kind + (lab.who ? ' — ' + lab.who : '')); })
@@ -385,7 +416,11 @@
       var pack = JSON.parse(r.json);
       r.savedAt = Date.now();
       tx('readwrite', function (s) { s.put(r); }).catch(function () { });
-      return buildHtml(pack).then(function (html) { showHtml(html, r.kind + (r.who ? ' — ' + r.who : '')); });
+      return buildHtml(pack).then(function (html) {
+        showHtml(html, r.kind + (r.who ? ' — ' + r.who : ''));
+        // 9.43: الملف المحفوظ هو بيانات الحزمة؛ يُهدى ملفًا مبنيًا منها (التوقيع على البيانات، فيبقى صالحًا)
+        setGift(pack.packageType === 'approved_gift' || pack.approved === true ? { name: r.name || 'إهداء.html', text: html } : null);
+      });
     }).catch(function (e) { showError('تعذّر فتح الملف المحفوظ: ' + (e && e.message || e)); });
   }
 
@@ -466,6 +501,7 @@
   var input = $('file-in');
   input.addEventListener('change', function () { var f = input.files && input.files[0]; input.value = ''; readFile(f); });
   $('pick-btn').addEventListener('click', function () { input.click(); });
+  $('gift-share-btn').addEventListener('click', shareGift); // 9.43
   $('open-btn').addEventListener('click', function () { if (!frame.hidden) { showPanel(); } input.click(); });
 
   var drop = $('drop');
