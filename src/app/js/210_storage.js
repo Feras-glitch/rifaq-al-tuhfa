@@ -168,6 +168,7 @@ function save(){
     takeSnapshot(false);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE));
     LOADED_REV = cur + 1; localStorage.setItem(revKey(STORAGE_KEY), String(LOADED_REV));
+    if (typeof lmNotify === 'function') lmNotify(); // 9.44: سطر التقدّم إلى لوحة المعلمة إن كان الطفل مربوطًا
     return true;
   } catch(e) {
     console.warn('localStorage save failed', e);

@@ -163,6 +163,7 @@ function guardianExtras(card, ov){
   box.appendChild(row);
   var slot = card.querySelector('#gs-extras-slot'), last = card.lastElementChild;
   if (slot) slot.appendChild(box); else if (last) card.insertBefore(box, last); else card.appendChild(box);
+  if (typeof lmLinkSection === 'function') lmLinkSection(card); // 9.44
 }
 /* 9.42: أربع خطوات فوق النسخة الاحتياطية الموجودة، بدل أن يستنتجها ولي الأمر */
 function showMoveDeviceGuide(){

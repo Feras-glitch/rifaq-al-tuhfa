@@ -75,4 +75,21 @@ self.addEventListener('fetch', (event) => {
 
 self.addEventListener('message', (event) => {
   if (event.data === 'SKIP_WAITING') self.skipWaiting();
+  const d = event.data;
+  if (d && d.type === 'rifaq-lm-progress') event.waitUntil(lmSend(d, event.ports && event.ports[0]));
 });
+
+/* 9.44 (قرار 29 نوفمبر 2026): سطر تقدّم الطفل إلى «لوحة المعلمة». التطبيق بلا اتصال، فيمرّ السطر من هنا وحده:
+   دالة واحدة على مشروع Supabase الذي في رابط الربط، بأرقام ونص قصير فقط. */
+async function lmSend(d, port) {
+  const reply = (x) => { try { if (port) port.postMessage(x); } catch (e) {} };
+  try {
+    const l = d.link || {}, p = d.p || {};
+    if (!/^https:\/\/[a-z0-9-]{1,63}\.supabase\.co$/.test(String(l.u)) || !/^[A-Za-z0-9._-]{1,600}$/.test(String(l.k)) || !/^[A-Z2-9]{16}$/.test(String(l.c))) throw new Error('رابط الربط غير صالح');
+    const n = (x, max) => Math.max(0, Math.min(max, Math.floor(Number(x)) || 0));
+    const body = { p_code: l.c, p_done: n(p.done, 100), p_total: Math.max(1, n(p.total, 100)), p_last: String(p.last || '').slice(0, 80), p_stars: n(p.stars, 1000), p_day: /^\d{4}-\d{2}-\d{2}$/.test(String(p.day)) ? p.day : null };
+    if (body.p_done > body.p_total) body.p_done = body.p_total;
+    const r = await fetch(l.u + '/rest/v1/rpc/tuhfa_progress_put', { method: 'POST', headers: { apikey: l.k, Authorization: 'Bearer ' + l.k, 'Content-Type': 'application/json' }, body: JSON.stringify(body), credentials: 'omit', cache: 'no-store' });
+    reply(r.ok ? { ok: true } : { ok: false, err: r.status === 401 || r.status === 403 ? 'رفض الخادم الرابط؛ أصدِر رابطًا جديدًا من اللوحة' : 'الخادم (' + r.status + ')' });
+  } catch (e) { reply({ ok: false, err: (e && e.message) || 'تعذر الاتصال' }); }
+}

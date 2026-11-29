@@ -91,6 +91,8 @@ jobs:
         run: python3 -I tests/test_family_ux.py
       - name: سلسلة الإهداء (رسالة صوتية، مراجعة، إصدار، «أهدِ لصديق»)
         run: python3 -I tests/test_gift_chain.py
+      - name: الربط بلوحة المعلمة: سطر التقدّم عبر عامل الخدمة (9.44)
+        run: python3 -I tests/test_lm_link.py
       - name: مسارات التطبيق الكاملة (الطالب، المعلم، الاستوديو، الإهداء)
         env:
           RIFAQ_SITE: ${{ github.workspace }}/_site
