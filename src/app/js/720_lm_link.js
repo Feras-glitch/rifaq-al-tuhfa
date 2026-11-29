@@ -84,7 +84,7 @@ function lmLinkSection(card){
   } else {
     var when = v.at ? new Date(v.at).toLocaleString('ar-EG-u-nu-arab', {weekday: 'long', hour: 'numeric', minute: '2-digit'}) : '';
     var s = lmSummary();
-    add('p', 'مربوط. يصل إلى المعلمة: ' + s.done + ' من ' + s.total + ' أقسام' + (s.last ? '، وآخرها «' + s.last + '»' : '') + '.', 'margin:4px 0;font-size:.88rem');
+    add('p', 'مربوط. يصل إلى المعلمة: ' + s.done + ' من ' + s.total + ' قسمًا' + (s.last ? '، وآخرها «' + s.last + '»' : '') + '.', 'margin:4px 0;font-size:.88rem');
     add('p', (when ? 'آخر إرسال: ' + when + '. ' : 'لم يُرسل بعد. ') + (v.err ? '⚠️ ' + v.err : ''), 'margin:4px 0;font-size:.82rem;color:#555');
     var row = add('div', '', 'display:flex;gap:6px;flex-wrap:wrap');
     var mk = function(id, t, fn){ var x = document.createElement('button'); x.type = 'button'; x.id = id; x.className = 'btn'; x.textContent = t; x.onclick = fn; row.appendChild(x); };

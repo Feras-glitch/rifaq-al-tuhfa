@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#283593">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ssE3u1VzEsvYMVKf9dKjcpwSaxWOeKDcNBRmJtNMHok='; style-src 'sha256-rghKerS9PUbdExAtFdhjZnBePOsaAmbdRyGEl/OqYP8='; img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-l8ApJgP/dtYOtdia1o8PIoBRaoNrKd7hdift+sgCISA='; style-src 'sha256-rghKerS9PUbdExAtFdhjZnBePOsaAmbdRyGEl/OqYP8='; img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; form-action 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'">
 <title>تحفة الأطفال — تطبيق الطالب والمعلم</title>
 <style>
 :root{--primary:#283593;--primary-light:#5c6bc0;--accent:#FFC107;--bg:#f5f7ff;--card:#fff;--text:#1f2937;--muted:#64748b;--success:#16834a;--danger:#c62828;--radius:20px;--shadow:0 8px 24px #00000012;--shadow-sm:0 2px 8px #0000000d}
@@ -6214,7 +6214,7 @@ function lmLinkSection(card){
   } else {
     var when = v.at ? new Date(v.at).toLocaleString('ar-EG-u-nu-arab', {weekday: 'long', hour: 'numeric', minute: '2-digit'}) : '';
     var s = lmSummary();
-    add('p', 'مربوط. يصل إلى المعلمة: ' + s.done + ' من ' + s.total + ' أقسام' + (s.last ? '، وآخرها «' + s.last + '»' : '') + '.', 'margin:4px 0;font-size:.88rem');
+    add('p', 'مربوط. يصل إلى المعلمة: ' + s.done + ' من ' + s.total + ' قسمًا' + (s.last ? '، وآخرها «' + s.last + '»' : '') + '.', 'margin:4px 0;font-size:.88rem');
     add('p', (when ? 'آخر إرسال: ' + when + '. ' : 'لم يُرسل بعد. ') + (v.err ? '⚠️ ' + v.err : ''), 'margin:4px 0;font-size:.82rem;color:#555');
     var row = add('div', '', 'display:flex;gap:6px;flex-wrap:wrap');
     var mk = function(id, t, fn){ var x = document.createElement('button'); x.type = 'button'; x.id = id; x.className = 'btn'; x.textContent = t; x.onclick = fn; row.appendChild(x); };
